@@ -1,0 +1,235 @@
+﻿@*@model IEnumerable<DASHBOARD.Models.DD_queue_door_monitor>*@
+
+@*@model DASHBOARD.Models.DD_queue_door_monitor*@
+
+@model DASHBOARD.Models.DD_queue_door_monitor
+
+@{
+    ViewBag.Title = "DD DOOR QUEUE";
+}
+@{
+    Layout = "~/Views/Shared/_LayoutNull.cshtml";
+}
+
+<style>
+    .p_Header {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 3.8em;
+        font-weight: 600;
+    }
+
+    .p_Header2 {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 2em;
+        font-weight: 600;
+    }
+
+    .g_gridHeader {
+        font-family: "Times New Roman", Times, serif;
+        font-size: xx-large;
+        font-weight: 700;
+    }
+
+    .g_gridDetail {
+        font-family: "Times New Roman", Times, serif;
+        font-size: x-large;
+        font-weight: 600;      
+        
+    }
+
+    .table-container {
+        max-height: 680px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        /*background-color: #1f0c63;*/
+        /*background-color: #083c5f;*/
+        background-color: #083c5f;
+        z-index: 1;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+        /*background-color: #39e5a0;*/
+    }
+</style>
+
+<div class="card text-white bg-dark mb-0">
+    <div class="card-header text-center border-0 ps-1 pe-1 pt-3 pb-3">
+        <h1 class="p_Header">DD DOOR QUEUE</h1>
+        <h4 class="p_Header2">@string.Format("{0:dd MMM yyyy HH:mm}", DateTime.Now)</h4>
+    </div>
+</div>
+<div class="card text-black bg-white mt-1 mb-0">
+
+    <div class="table-container">
+        <table id="DD_Queue_Door_Table" class="table-borderless">
+            <thead class="text-warning">
+                <tr>
+                    <th><p class="mt-4 mb-4 g_gridHeader">ID</p></th>
+                    <th><p class="mt-4 mb-4 g_gridHeader">CA</p></th>
+                    <th><p class="mt-4 mb-4 g_gridHeader">DESCRIPTION</p></th>
+                    <th><p class="mt-4 mb-4 g_gridHeader">PRODUCT_TYPE</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">MODEL</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">REQ_QTY</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">ACTION</p></th>
+
+                    @*<th><p class="text-center mt-4 mb-4 g_gridHeader">MAT_QTY</p></th>*@
+                    @*<th><p class="text-center mt-4 mb-4 g_gridHeader">REMAIN_QTY</p></th>*@
+
+                    @*<th><p class="text-center mt-4 mb-4 g_gridHeader">ISSUE_DATE</p></th>
+                        <th><p class="text-center mt-4 mb-4 g_gridHeader">UPDATE_DATE</p></th>*@
+                    @*<th><p class="mt-5 mb-5 fs-1 fw-bolder">ISSUE_DATE</p></th>
+                        <th><p class="mt-5 mb-5 fs-1 fw-bolder">UPDATE_DATE</p></th>*@
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var data in Model.QueueDoorData)
+                {
+                    if (Model.irow == 1)
+                    {
+                        @*<tr style="background-color : #77eab8">*@
+                        <tr style="background-color : #96d995" >                        
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.ID)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.CA)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.description)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.product_type)</p></td>
+                            <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.model)</p></td>
+                            <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.req_qty)</p></td>
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.mat_qty)</p></td>*@
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm mt-4 mb-4 ">
+                                    @*<a asp-controller="DashboardController" asp-action="edit" asp-route-id="@data.ID" class="btn btn-danger fs-3">UPDATE</a>*@
+
+                                    @*<a href="@Html.ActionLink("DD_DOOR_QUEUE","DD_DOOR_QUEUE","DASHBOARD", new { id_queue = data.ID }, new { @class = "nav-link" })" class="btn btn-close-white fs-3">UPDATE</a>*@
+
+                                    <a href="@Url.Action("DD_DOOR_QUEUE", new { id_queue = data.ID })" class="btn btn-danger fs-3">UPDATE</a>
+
+
+                                    @*@Html.ActionLink("OVERALL", "OVERALL", "DASHBOARD", new { id = "11" }, new { @class = "nav-link" })*@
+
+                                </div>
+                            </td>
+
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.remain_qty)</p></td>*@
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.issue_date)</p></td>
+                    <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.update_date)</p></td>*@
+                            @*<td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.issue_date)</td>
+                    <td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.update_date)</td>*@
+
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.ID)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.CA)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.description)</td>
+                            <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.product_type)</p></td>
+                            <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.model)</p></td>
+                            <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => data.req_qty)</p></td>
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.mat_qty)</p></td>*@
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm mt-4 mb-4 ">
+
+                                    @*<a href="@Url.Action("DD_DOOR_QUEUE", new { id_queue = data.ID })" class="btn btn-primary fs-3">UPDATE</a>*@
+
+                                </div>
+                            </td>
+
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.remain_qty)</p></td>*@
+                            @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.issue_date)</p></td>
+                    <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.update_date)</p></td>*@
+                            @*<td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.issue_date)</td>
+                    <td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.update_date)</td>*@
+
+                        </tr>
+                    }
+                    Model.irow += 1;
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        //new DataTable('#DD_Queue_Door_Table', {
+        //});
+
+    </script>
+}
+
+
+
+
+
+
+@*@model DASHBOARD.Models.DD_queue_door_monitor
+
+    @{
+        ViewBag.Title = "DD_QUEUE_DOOR";
+    }
+    @{
+        Layout = "~/Views/Shared/_LayoutNull.cshtml";
+    }
+
+    <table id="dd_queue_door_table" class="table table-info">
+
+        <thead>
+            <tr>
+                <th>CA</th>
+                <th>DESCRIPTION</th>
+                <th>PRODUCT_TYPE</th>
+                <th>MODEL</th>
+                <th>TRIM_QTY</th>
+                <th>MAT_QTY</th>
+                <th>REMAIN_QTY</th>
+                <th>ISSUE_DATE</th>
+                <th>UPDATE_DATE</th>
+            </tr>
+        </thead>
+    </table>
+
+
+
+    @section scripts{
+        <script>
+            $(document).ready(function () {
+
+                $("#dd_queue_door_table").DataTable(
+                    {
+                        "ajax": {
+                            "url": "/Dashboard/DD_QUEUE_DOOR",
+                            "type": "GET",
+                            "datatype": "json"
+                        },
+                        "columns": [
+                            { "data": "CA" },
+                            { "data": "DESCRIPTION" },
+                            { "data": "PRODUCT_TYPE" },
+                            { "data": "MODEL" },
+                            { "data": "TRIM_QTY" },
+                            { "data": "MAT_QTY" },
+                            { "data": "REMAIN_QTY" },
+                            { "data": "ISSUE_DATE" },
+                            { "data": "UPDATE_DATE" }
+                        ]
+                    });
+
+            });
+        </script>
+    }*@

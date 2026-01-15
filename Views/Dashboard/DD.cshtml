@@ -1,0 +1,597 @@
+﻿@model DASHBOARD.Models.product_monitor
+
+@{
+    ViewBag.Title = "PRODUCT";
+}
+
+@section styleheader
+{
+    <style>
+        .flex-container {
+            height:100%;
+            display: flex;
+        }
+        .flex-child-1 {
+            flex: 3;   
+            /*border: 2px solid white;*/
+            /*width: 60%;*/
+        }
+        .flex-child-2 {
+            flex: 1;
+           /* border: 2px solid white;*/
+           /* width: 30%;*/
+        }
+        .flex-child-3 {
+            flex: 2.5;
+            /*border: 2px solid white;*/
+            /*width: 60%;*/
+        }
+
+        .flex-child-4 {
+            flex: 1.5;
+            /* border: 2px solid white;*/
+            /* width: 30%;*/
+        }
+        .flex-child:first-child {
+            margin-right: 5px;
+        }
+
+        /* column Target */
+        .flex-container-t {
+            display: flex;
+            justify-content: center;
+        }
+            .flex-container-t > div {
+                /*background-color: #f1f1f1;*/
+                /* width: 100px;*/
+                margin: 1px;
+                text-align: center;
+                align-content: center;
+                line-height: 35px;
+                /*font-size: 30px;*/
+            }
+            /*Column Right*/
+        .flex-container-l {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .flex-container-l > div {
+            /*background-color: #f1f1f1;*/
+            margin: 1px;
+    
+        }      
+
+        /*Column Right*/
+        .flex-container-r {
+            height: 100%;
+            display: flex;
+            flex-direction:column;
+        }
+        .flex-container-r > div {
+            /*background-color: #f1f1f1;*/
+            height: 50%;
+            margin: 1px;
+            font-size: 30px;
+        }
+
+        .header-card {
+            background-color: #b5b5b5;
+            border-radius: .25em .25em 0 0 !important;
+        }
+
+    </style >
+}
+
+@*<h2>REFRIGERATOR</h2>*@
+<div class="card text-black bg-primary mb-0" style="min-width: 1470px;">    @*100vw*@
+    <div class="card-header text-center border-0 ps-1 pe-1 pt-3 pb-3">
+        <h1 style="font-weight:bold"> @Model.product_name</h1>
+        @*<h4 style="font-weight:bold"> 10 May 2024 (Day Shift)</h4>*@
+        <h4 style="font-weight:bold">@string.Format("{0:dd MMM yyyy}", Model.CurrentTime) (@Model.DataShift Shift)</h4>
+    </div>
+</div>
+<div class="card text-white bg-dark mt-1 mb-0" style="height: 680px; min-width: 1470px;">@*74vh;*@
+    <div class="flex-container">
+        <div class="card bg-dark flex-child-1">
+            <div class="flex-container-l">
+                <div class="card bg-black text-white" style="min-height: 230px; min-width: 804px;">
+                    <div class="flex-container">
+                        <div class="card bg-black flex-child-3 ms-0 mt-0 me-0 mb-0">
+                            <div class="card-header header-card text-black border-0 ps-1 pe-1 pt-1 pb-0 p-1">
+                                <h5 class="h-title p-0 mt-1 text-center" style="font-weight:bold"><i class="fa fa-tags me-2"></i>TARGET & PACK</h5>
+                            </div>
+                            <div class="card-body border-0 ps-1 pe-1 pt-0 pb-0">
+                                <div class="flex-container-t">
+                                    <div style="width:600px">
+                                        <div class="row ps-1 pe-1 pt-2  me-2 mb-1 border-0">
+                                            <div class=" col text-center border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #000000;"></div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #73afe9;">
+                                                <p class="mb-1 fs-5 fw-bolder">PSA (%)</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #00b058;">
+                                                <p class="mb-1 fs-5 fw-bolder">PACK</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #040051;">
+                                                <p class="mb-1 fs-5 fw-bolder">TARGET</p>
+                                            </div>
+                                        </div>
+                                        <div class="row ps-1 pe-1 pt-1 me-2 mb-1 border-0">
+                                            <div class="card col text-center text-black border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #b3bedf;">
+                                                <p class="mb-1 fs-5 fw-bolder">MTD</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #73afe9;">
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:f0}", Model.m2dPSA)</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #00b058;">
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:N0}",Model.m2dPacked)</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #040051;">
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:N0}", Model.m2dTarget)</p>
+                                            </div>
+                                        </div>
+                                        <div class="row ps-1 pe-1 pt-1 me-2 mb-1 border-0">
+                                            <div class="card col text-center text-black border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #b3bedf;">
+                                                <p class="mb-1 fs-5 fw-bolder">DAILY</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #73afe9;">
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:f0}", Model.dailyPSA)</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #00b058;">
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:N0}", Model.dailyPacked)</p>
+                                            </div>
+                                            <div class="card col text-center text-white border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #040051;">
+
+                                                <p class="mb-1 fs-5 fw-bolder">@string.Format("{0:N0}", Model.dailyTarget)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card bg-black flex-child-4 ms-1 mt-0 me-0 mb-0">
+                            <div class="card-header header-card text-black border-0 ps-1 pe-1 pt-1 pb-0 p-1">
+                                <h5 class="h-title p-0 mt-1 text-center" style="font-weight:bold"><i class="fa fa-user me-2"></i>HEAD COUNT</h5>
+                            </div>
+                            <div class="card-body border-0 ps-1 pe-1 pt-0 pb-0">
+                                <div class="flex-container-t">
+                                    <div style="width:380px;">
+
+                                        <div class="row ps-1 pe-1 pt-2  me-2 mb-0 border-0">
+                                            <div class="card col text-center text-black border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #8295d5">
+                                                <p class="mb-1 fs-4 fw-bolder">DEMOGRAPHICS</p>
+                                            </div>
+                                            @*<div class="card col text-center text-black border-0 ps-1 pe-2 pt-2 pb-1" style="background-color: #979797;">
+                                                <p class="mb-1 fs-5 fw-bolder">Total Employee</p>
+                                            </div>*@
+                                        </div>
+                                        <div class="row ps-1 pe-1 pt-1 me-2 mb-0 border-0" style=" height: 120px; ">
+                                            @*<div class="card col text-center " style=" background-color: #979797;">
+        <div class="row">
+        <div class="col-6">*@
+                                            @*<div class=" row border-0 pt-0 pb-0 mt-1 mb-1" >
+            <p class="mb-2 fs-4 fw-bolder text-black "><img src="~/Content/image/icon_team.png" class="me-2 mb-2" style="width:45px; height:45px;"/>@string.Format("{0:f0}", Model.head_count_qty_emp)
+            </p>
+        </div>*@
+                                            @*<div class=" row border-0 mt-1 mb-2" >*@
+                                            @*<p class="mb-1 fs-5 fw-bolder"><img src="~/Content/image/icon_woman.png" class="me-1" />@string.Format("{0:f2}", Model.head_count_qty_women)*@
+                                            @*<p class="mb-0 fs-5 fw-bolder text-white "><img src="~/Content/image/icon_man.png" class="me-1 mb-0" />@string.Format("{0:f2}", Model.head_count_qty_men) %<i class="fa fa-user me-2" style="color: #979797;"></i><i class="fa fa-user me-2" style="color: #979797;"></i><i class="fa fa-user me-2" style="color: #979797;"></i><img src="~/Content/image/icon_woman.png" class="me-1 mb-0" />@string.Format("{0:f2}", Model.head_count_qty_women) %</p>*@
+                                            @*<p class="mb-0 fs-4 fw-bolder text-white "><img src="~/Content/image/icon_woman.png" class="me-1 mb-0" style="width:40px; height:40px;"/>@string.Format("{0:f2}", Model.head_count_qty_women) %<i class="fa fa-user me-2" style="color: #979797;"></i><img src="~/Content/image/icon_man.png" class="me-1 mb-0"  style="width:40px; height:40px;" />@string.Format("{0:f2}", Model.head_count_qty_men) %</p>*@
+
+                                            @*</div>*@
+                                            @*</div>
+            <div class="col-6">
+
+            </div>
+            </div>
+        </div>*@
+
+                                            <div class="card col-5 ms-0 mt-0 me-0 mb-0" style="background-color: #d7dbea; width: 150px;">                                              
+                                                <div class="row ps-3 pe-1 pt-1 me-2 mb-1 border-0">
+                                                    <div class="col text-center text-black border-0 ps-1 pe-1 pt-1 pb-1 me-1 ms-2"  >
+                                                        <img src="~/Content/image/icon_team.png" class="me-2 ms-2" style="width:40px; height:40px;" />
+                                                    </div>                                                   
+                                                </div>
+                                                <div class="row ps-3 pe-1 pt-1 me-2 mb-1 border-0">
+                                                    <div class="col text-center text-black border-0 ps-1 pe-1 pt-1 pb-1 me-1 ms-2">
+                                                        <p class="mt-1 mb-1 fs-4 fw-bolder">@Model.head_count_qty_emp</p>
+                                                    </div>                                                   
+                                                </div>
+
+
+                                            </div>
+                                        <div class="card col-6 ms-1" style="background-color: #d7dbea; width: 220px;">                                         
+        
+                                            <div class="row ps-0 pe-0 pt-1 me-2 mb-1 border-0" style="width: 216px;">
+                                                <div class="card col text-center text-black border-0 ps-1 pe-1 pt-1 pb-1 me-1 ms-2" style="background-color: #f266e7;">
+                                                    <p class="mt-1 mb-1 fs-4 fw-bolder"><img src="~/Content/image/icon_woman.png" class="me-1 mb-0" style="width:35px; height:35px;" />@string.Format("{0:f2}", Model.head_count_qty_women)%</p>
+                                                </div>                                               
+                                            </div>
+                                            <div class="row ps-0 pe-0 pt-0 me-2 mb-1 border-0" style="width: 216px;" >
+                                                <div class="card col text-center text-black border-0 ps-1 pe-1 pt-1 pb-1 me-1 ms-2" style="background-color: #60adcd;">
+                                                    <p class="mt-1 mb-1 fs-4 fw-bolder"><img src="~/Content/image/icon_man.png" class="me-1 mb-0" style="width:35px; height:35px;" />@string.Format("{0:f2}", Model.head_count_qty_men)%</p>
+                                                </div>
+                                               
+                                            </div>
+                                        </div>
+
+                                        </div>                                        
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    </div>
+
+                    <div class="card bg-black flex-grow-1" style="min-height: 440px; min-width: 804px;">
+                        @*<div class="card-header ">
+                <h6 class="h-title p-0 mt-2 fs-6 text-center">CHART</h6>
+            </div>*@
+                        <div class="card-body">
+                            @*<div class="row">
+                </div>*@
+                            @*<h6 class="h-title p-0 mt-2 fs-6 text-center">CHART</h6>*@
+                            <div id="prodchart"></div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="card bg-dark flex-child-2">
+            <div class="flex-container-r">
+                <div class="card bg-black text-white" style="min-height: 250px; min-width: 266px;">
+                    @*9rem*@
+                    <div class="card-header header-card text-black border-0 ps-1 pe-1 pt-0 pb-0">
+                        <h5 class="h-title p-0 mt-2 text-center" style="font-weight:bold"><i class="fa fa-tachometer me-2"></i>QUALITY DAILY</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                @*<h5 class="text-center">FIRST PASS YIELD</h5>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center">FIRST PASS YIELD</p>
+
+                                @*<h6 class="text-center">@string.Format("{0:f2}", Model.FirstPassYield_Percentage)</h6>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center">@string.Format("{0:f2}", Model.FirstPassYield_Percentage) %</p>
+                                <div id="FPYmeter"></div>@*class="card bg-black"*@
+
+                                <p></p>
+                            </div>
+                            <div class="col-6">
+                                @*<h5 class="text-center">CFA YIELD</h5>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center">CFA YIELD</p>
+
+                                @*<h6 class="text-center">@string.Format("{0:f2}", Model.CFA_Percentage)</h6>*@
+                                @*<p></p>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center">@string.Format("{0:f2}", Model.CFA_Percentage) %</p>
+                                <div id="CFAmeter"></div>
+
+
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card bg-black text-white" style="min-height: 420px; min-width: 266px;">
+                    @*--27rem*@
+                    <div class="card-header header-card text-black border-0 ps-1 pe-1 pt-0 pb-0">
+                        <h5 class="h-title p-0 mt-2 text-center" style="font-weight:bold"><i class="fa fa-bar-chart me-2"></i>PDM M2D</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="row-cols-1">
+                                @*<h6 class="text-center">LOST TIME</h6>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center">LOST TIME</p> @*style="color: #F6F983 "*@
+                                <div id="LostTimeChart"></div>
+                            </div>
+                            <p></p>
+                            <div class="row-cols-1">
+                                @*<h6 class="text-center">LOST CAB</h6>*@
+                                <p class="mb-1 fs-6 fw-bolder text-center ">LOST CAB</p>
+                                <div id="LostCabChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+
+        @*let chartProdductByTime = new FusionCharts({
+            type: 'overlappedcolumn2d',
+            renderAt: "prodchart1",
+            width: "100%", height: "90%",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    //caption: "Sales Targets vs Achieved",
+                    //subcaption: "Bilbus",
+                    //yaxisname: "Revenue (In USD)",
+                    //numberprefix: "$",
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    theme: "fusion",
+                    showvalues: "0", labelFontColor: "ffffff", labelFontSize: "15",
+                    palettecolors: '091AE2,05C027',
+                    chartLeftMargin: 30, chartTopMargin: 20, chartRightMargin: 30, chartBottomMargin: 10,
+                    yAxisName: "QTY", yAxisNameFontColor: "ffffff", yAxisNameFontSize: "15", yAxisNameFontBold: "1",
+                    rotateLabels: "1", "legendIconScale": "2", "legendIconSides": "6", "legendIconStartAngle": "90",
+                    legendItemFontBold: "1", legendItemFont: "Segoe UI", legendItemFontSize: "15", legendItemFontColor: "ffffff"
+
+                },
+
+                categories: [
+                    {
+                        category: @Html.Raw(@System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { label = p.cetegory }).ToList()), "\"([^\"]+)\":", "$1:"))
+                         //category: @Html.Raw((Model.catJson))
+                     }
+                ],
+                dataset: [
+                    {
+                        seriesname: "Plan",
+                        data: @System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { value = p.target_actual }).ToList()), "\"([^\"]+)\":", "$1:")
+
+                     },
+                    {
+                        seriesname: "Pack",
+                        data: @System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { value = p.packed }).ToList()), "\"([^\"]+)\":", "$1:")
+
+                     }
+                 ],
+
+             }
+         });
+        chartProdductByTime.render();*@
+
+        let chartProdductByTime = new FusionCharts({
+            id: "chart_product",
+            type: 'mscombi3d',
+            renderAt: "prodchart",
+            width: "100%", height: "90%",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    //caption: "Sales Targets vs Achieved",
+                    //subcaption: "Bilbus",
+                    //yaxisname: "Revenue (In USD)",
+                    //numberprefix: "$",
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    theme: "fusion",
+                    labelFontColor: "ffffff", labelFontSize: "15", showanchors: "1", placeValuesInside: "0",
+                    //palettecolors: '091AE2,05C027',showvalues: "0",lineThickness: "5",
+                    showValues: "0", valueFontColor: "ffffff", valueFontSize: "15", valueFontBold: "1",
+                    chartLeftMargin: 30, chartTopMargin: 30, chartRightMargin: 100, chartBottomMargin: 0,
+                    yAxisName: "QTY", yAxisNameFontColor: "ffffff", yAxisNameFontSize: "15", yAxisNameFontBold: "1",
+                    yAxisMinValue: "0", yAxisMaxValue: "@Model.MaxValue",
+                    rotateLabels: "1", "legendIconScale": "2", "legendIconSides": "6", "legendIconStartAngle": "60",
+                  /*  legendItemFontBold: "1", legendItemFont: "Segoe UI", legendItemFontSize: "15", legendItemFontColor: "ffffff",*/
+                    plothighlighteffect: "fadeout", 
+                    divlineColor: "6C6C6C",numDivLines: "@Model.NumvLines",
+                },
+
+                categories: [
+                    {
+                        category: @Html.Raw(@System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { label = p.cetegory }).ToList()), "\"([^\"]+)\":", "$1:"))
+                         @*category: @Html.Raw((Model.catJson))*@
+                     }
+                ],
+                dataset: [
+                    {
+                        seriesname: "Plan", renderas: "area", showValues: "0",
+                        data: @System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { value = p.target_actual }).ToList()), "\"([^\"]+)\":", "$1:")
+
+                     },
+                    {
+                        seriesname: "Pack", showValues: "1",
+                        data: @System.Text.RegularExpressions.Regex.Replace(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ProductData.Select(p => new { value = p.packed }).ToList()), "\"([^\"]+)\":", "$1:")
+
+                     }
+                 ],
+
+             }
+         });
+        chartProdductByTime.render();
+
+
+        let chartFPYmeter = new FusionCharts({
+            id: "chart_FPYmeter",
+            type: 'angulargauge',
+            renderAt: "FPYmeter",
+            width: "100%", height: "130",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    chartLeftMargin: 0, chartTopMargin: -30, chartRightMargin: 0, chartBottomMargin: 20,
+                    gaugeFillMix: "{dark-30},{light-60},{dark-10}",
+                    gaugeFillRatio: "15", pivotRadius: "5",
+                    pivotBorderColor: "ffffff",
+                    lowerlimit: 0,
+                    upperlimit: 100,
+                    numbersuffix: "%",
+                    showValue: 1,
+                    theme: "fusion"
+                },
+                colorrange: {
+                    color: [{ minvalue: 0, maxvalue: 20, code: 'ffc400' }, { minvalue: 20, maxvalue: 80, code: 'ee8336' }, { minvalue: 80, maxvalue: 100, code: '76b14d' }]
+                },
+                dials: {
+                    dial: [{
+                        value: @string.Format("{0:f2}", Model.FirstPassYield_Percentage) , bgColor: "ffffff", borderColor: "000000", borderThickness: "1"}]
+                }
+            }
+        });
+        chartFPYmeter.render();
+
+        let chartCFAmeter = new FusionCharts({
+            id: "chart_CFAmeter",
+            type: 'angulargauge',
+            renderAt: "CFAmeter",
+            width: "100%", height: "130",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    chartLeftMargin: 0, chartTopMargin: -30, chartRightMargin: 0, chartBottomMargin: 25,
+                    gaugeFillMix: "{dark-30},{light-60},{dark-10}",
+                    gaugeFillRatio: "15", pivotRadius: "5",
+                    pivotBorderColor: "ffffff",
+                    lowerlimit: 0,
+                    upperlimit: 100,
+                    numbersuffix: "%",
+                    showValue: 1,
+                    theme: "fusion"
+                },
+                colorrange: {
+                    color: [{ minvalue: 0, maxvalue: 20, code: 'ffc400' }, { minvalue: 20, maxvalue: 80, code: 'ee8336' }, { minvalue: 80, maxvalue: 100, code: '76b14d' }]
+                },
+                dials: {
+                    dial: [{ value: @string.Format("{0:f2}", Model.CFA_Percentage) , bgColor: "ffffff", borderColor: "000000", borderThickness: "1" }]
+                }
+            }
+        });
+        chartCFAmeter.render();
+
+
+        let ChartLostTime = new FusionCharts({
+            id: "chart_LostTime",
+            type: 'bar3d',
+            renderAt: "LostTimeChart",
+            width: "100%", height: "140",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    theme: "fusion",
+                    showvalues: "1", valueFontColor: "ffffff", valueFontSize: "15", valueFontBold: "1",
+                    palettecolors: "1DC3F8",
+                    chartLeftMargin: 0, chartTopMargin: 10, chartRightMargin: 0, chartBottomMargin: 5,
+                    yAxisNameFontColor: "ffffff", yAxisNameFontSize: "15", yAxisNameFontBold: "1",
+                   /* rotateLabels: "1", "legendIconScale": "2", "legendIconSides": "6", "legendIconStartAngle": "90",*/
+                    legendItemFontBold: "1", legendItemFont: "Segoe UI", legendItemFontSize: "15", legendItemFontColor: "ffffff",
+                    divlineColor: "6C6C6C",
+
+
+
+                    //bgColor: "000000",
+                    //showvalues: "0",
+                    //aligncaptionwithcanvas: "0",
+                    //theme: "fusion",
+                    //valueFontColor: "ffffff",
+                    //valueFontSize:"100"
+                    //caption: "Lost Time",
+                    //subcaption: "Bilbus",
+                    //yaxisname: "Revenue (In USD)",
+                    //numberprefix: "$",
+                    //drawcrossline: "1",
+
+
+                    //yaxisname: "Number of Leads",
+
+
+
+                    //chartLeftMargin: 0, chartTopMargin: -20, chartRightMargin: 0, chartBottomMargin: 5,
+                    //lowerlimit: 0,
+                    //upperlimit: 100,
+                    //numbersuffix: "%",
+                    //showValue: 1,
+                    //theme: "candy"
+                },
+
+                data: [
+
+                    @foreach (var data in Model.DowntimeData.DowntimeM2DData)
+                    {
+                        <text>
+                        { label:"@data.area", value:@data.lost_time },
+                        </text>
+                    }
+                ]
+            }
+         });
+        ChartLostTime.render();
+
+
+        let ChartLostCab = new FusionCharts({
+            id: "chart_LostCab",
+            type: 'bar3d',
+            renderAt: "LostCabChart",
+            width: "100%", height: "140",
+            showChartLoadingMessage: false,
+            dataFormat: 'json',
+            dataSource: {
+                chart: {
+
+                    //caption: "Lost Time",
+                    //subcaption: "Bilbus",
+                    //yaxisname: "Revenue (In USD)",
+                    //numberprefix: "$",
+                    //drawcrossline: "1",
+
+                    //showvalues: "0",
+                    //yaxisname: "Number of Leads",
+                    //aligncaptionwithcanvas: "0",
+                    //theme: "candy"
+
+
+                    //chartLeftMargin: 0, chartTopMargin: -20, chartRightMargin: 0, chartBottomMargin: 5,
+                    //lowerlimit: 0,
+                    //upperlimit: 100,
+                    //numbersuffix: "%",
+                    //showValue: 1,
+                    //theme: "candy"yAxisName: "QTY", palettecolors: '091AE2,05C027',
+
+                    bgColor: "000000",
+                    baseFont: "Segoe UI", baseFontColor: "000000", baseFontSize: "15",
+                    outCnvBaseFont: "Segoe UI", outCnvBaseFontColor: "ffffff", outCnvBaseFontSize: "15",
+                    theme: "fusion",
+                    showvalues: "1", valueFontColor: "ffffff", valueFontSize: "15", valueFontBold:"1",
+                    palettecolors: "1DC3F8",
+                    chartLeftMargin: 0, chartTopMargin: 10, chartRightMargin: 0, chartBottomMargin: 5,
+                    yAxisNameFontColor: "ffffff", yAxisNameFontSize: "15", yAxisNameFontBold: "1",
+                    rotateLabels: "1", "legendIconScale": "2", "legendIconSides": "6", "legendIconStartAngle": "90",
+                    legendItemFontBold: "1", legendItemFont: "Segoe UI", legendItemFontSize: "15", legendItemFontColor: "ffffff",
+                    divlineColor: "6C6C6C",
+
+                },
+
+                data: [
+
+                    @foreach (var data in Model.DowntimeData.DowntimeM2DData)
+                    {
+                        <text>
+                        { label:"@data.area", value:@data.lost_cab },
+                        </text>
+                    }
+                ]
+            }
+         });
+        ChartLostCab.render();
+
+        setTimeout(() => {
+            window.location.reload();
+        }, 5 * 60 * 1000);
+
+    </script>
+    }

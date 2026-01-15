@@ -1,0 +1,183 @@
+﻿@model IEnumerable<DASHBOARD.Models.queue_door_data>
+@{
+    ViewBag.Title = "DD QUEUE DOOR";
+}
+@{
+    Layout = "~/Views/Shared/_LayoutNull.cshtml";
+}
+
+<style>
+    .p_Header {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 3.8em;
+        font-weight: 600;
+        
+    }
+    .p_Header2 {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 2em;
+        font-weight: 600;
+    }
+    .g_gridHeader {
+        font-family: "Times New Roman", Times, serif;
+        font-size: xx-large;
+        font-weight: 700;        
+    }
+    .g_gridDetail {
+        font-family: "Times New Roman", Times, serif;
+        font-size: x-large;
+        font-weight: 600;
+    }
+
+    .table-container {
+        max-height: 670px;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f1f1f1;
+        z-index: 1;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+
+</style>
+
+<div class="card text-white bg-dark mb-0">
+    <div class="card-header text-center border-0 ps-1 pe-1 pt-3 pb-3">
+        <h1 class="p_Header">DD QUEUE DOOR</h1>
+        @*<h4 style="font-weight:bold"> 10 May 2024 (Day Shift)</h4>*@
+        <h4 class="p_Header2">@string.Format("{0:dd MMM yyyy HH:mm}", DateTime.Now)</h4>
+    </div>
+</div>
+<div class="card text-black bg-white mt-1 mb-0">
+  
+    <div class="table-container">
+        <table id="DD_Queue_Door_Table" class="table ">
+            <thead >
+                <tr>
+                    <th><p class="mt-4 mb-4 g_gridHeader">CA</p></th>
+                    <th><p class="mt-4 mb-4 g_gridHeader">DESCRIPTION</p></th>
+                    <th><p class="mt-4 mb-4 g_gridHeader">PRODUCT_TYPE</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">MODEL</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">REQ_QTY</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">MAT_QTY</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">REMAIN_QTY</p></th>
+                    @*<th><p class="text-center mt-4 mb-4 g_gridHeader">ISSUE_DATE</p></th>
+                    <th><p class="text-center mt-4 mb-4 g_gridHeader">UPDATE_DATE</p></th>*@
+                    @*<th><p class="mt-5 mb-5 fs-1 fw-bolder">ISSUE_DATE</p></th>
+        <th><p class="mt-5 mb-5 fs-1 fw-bolder">UPDATE_DATE</p></th>*@
+                </tr>
+            </thead>
+            <tbody>                
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.CA)</td>
+                        <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.description)</td>
+                        <td><p class="mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.product_type)</p></td>
+                        <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.model)</p></td>
+                        <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.trim_qty)</p></td>
+                        <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.mat_qty)</p></td>
+                        <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.remain_qty)</p></td>
+                        @*<td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.issue_date)</p></td>
+                        <td><p class="text-center mt-4 mb-4 g_gridDetail">@Html.DisplayFor(modelItem => m.update_date)</p></td>*@
+                        @*<td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.issue_date)</td>
+        <td><p class="mt-4 mb-4 fs-3 fw-bolder">@Html.DisplayFor(modelItem => m.update_date)</td>*@
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        new DataTable('#DD_Queue_Door_Table', {
+            //layout: {
+            //    topStart: {
+            //        buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+            //    }
+            //},
+            //scrollCollapse: true,
+            //scroller: true,
+            //scrollY: 700
+        });
+
+    </script>
+}
+
+
+
+
+
+
+@*@model DASHBOARD.Models.DD_queue_door_monitor
+
+    @{
+        ViewBag.Title = "DD_QUEUE_DOOR";
+    }
+    @{
+        Layout = "~/Views/Shared/_LayoutNull.cshtml";
+    }
+
+    <table id="dd_queue_door_table" class="table table-info">
+
+        <thead>
+            <tr>
+                <th>CA</th>
+                <th>DESCRIPTION</th>
+                <th>PRODUCT_TYPE</th>
+                <th>MODEL</th>
+                <th>TRIM_QTY</th>
+                <th>MAT_QTY</th>
+                <th>REMAIN_QTY</th>
+                <th>ISSUE_DATE</th>
+                <th>UPDATE_DATE</th>
+            </tr>
+        </thead>
+    </table>
+
+
+
+    @section scripts{
+        <script>
+            $(document).ready(function () {
+
+                $("#dd_queue_door_table").DataTable(
+                    {
+                        "ajax": {
+                            "url": "/Dashboard/DD_QUEUE_DOOR",
+                            "type": "GET",
+                            "datatype": "json"
+                        },
+                        "columns": [
+                            { "data": "CA" },
+                            { "data": "DESCRIPTION" },
+                            { "data": "PRODUCT_TYPE" },
+                            { "data": "MODEL" },
+                            { "data": "TRIM_QTY" },
+                            { "data": "MAT_QTY" },
+                            { "data": "REMAIN_QTY" },
+                            { "data": "ISSUE_DATE" },
+                            { "data": "UPDATE_DATE" }
+                        ]
+                    });
+
+            });
+        </script>
+    }*@

@@ -1,0 +1,24 @@
+﻿
+@model  DASHBOARD.Models.item_queue_door
+
+@{
+    ViewBag.Title = "Detail";
+}
+
+@{
+    Layout = "~/Views/Shared/_LayoutNull.cshtml";
+}
+
+<h2>Detail</h2>
+<div>
+    <p><strong>ID :</strong> @Model.ID</p>
+    <p><strong>CA :</strong> @Model.CA</p>
+    <p><strong>REQ_QTY :</strong> @Model.req_qty</p>
+    <p><strong>WIP_QTY :</strong> @Model.WIP_qty</p>
+
+
+    <!-- You can add other details here -->
+</div>
+
+<!-- Optionally, a link to return to the list -->
+@*<a href="@Url.Action("DD_DOOR_QUEUE", "DashboardController")">Back to List</a>*@
